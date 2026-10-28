@@ -1,0 +1,12 @@
+{
+	"name": "ipp-poc-server",
+	"version": "1.0.0",
+	"description": "IPP print server POC for Windows — saves print jobs to ./documents",
+	"main": "src/server.js",
+	"scripts": {
+		"start": "node src/server.js"
+	},
+	"dependencies": {
+		"@sealsystems/ipp": "^2.11.0"
+	}
+}

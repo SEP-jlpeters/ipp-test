@@ -1,0 +1,46 @@
+'use strict';
+
+const { randomUUID } = require('node:crypto');
+
+const PORT = process.env.PORT || 8631;
+const ippUri = `ipp://localhost:${PORT}/ipp/print`;
+
+// fresh UUID each run so Windows treats this as a new device
+const PRINTER_UUID = `urn:uuid:${randomUUID()}`;
+
+module.exports = {
+  'printer-name': 'IPP POC Printer',
+  'printer-dns-sd-name': 'IPP POC Printer',
+  'printer-info': 'Saves printed documents to ./documents',
+  'printer-location': 'localhost',
+  'printer-make-and-model': 'IPP POC',
+  'printer-state': 'idle',
+  'printer-state-reasons': 'none',
+  'printer-is-accepting-jobs': true,
+  'printer-uri-supported': [ippUri],
+  'printer-more-info': `http://localhost:${PORT}/ipp/print`,
+  'printer-device-id': 'IPP-POC-DEVICE-001',
+  'printer-uuid': PRINTER_UUID,
+  'uri-authentication-supported': ['none'],
+  'uri-security-supported': ['none'],
+  'media-supported': ['na_letter_8.5x11in', 'iso_a4_210x297mm'],
+  'media-type-supported': ['stationery'],
+  'queued-job-count': 0,
+  'color-supported': false,
+  'operations-supported': [
+    'Print-Job',
+    'Validate-Job',
+    'Cancel-Job',
+    'Get-Job-Attributes',
+    'Get-Jobs',
+    'Get-Printer-Attributes'
+  ],
+  'charset-configured': 'utf-8',
+  'charset-supported': ['utf-8'],
+  'natural-language-configured': 'en-us',
+  'generated-natural-language-supported': ['en-us'],
+  'document-format-default': 'application/pdf',
+  'document-format-preferred': 'application/pdf',
+  'document-format-supported': ['application/pdf'],
+  'ipp-versions-supported': ['1.1']
+};
