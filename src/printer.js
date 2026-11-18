@@ -19,7 +19,8 @@ module.exports = {
   'printer-is-accepting-jobs': true,
   'printer-uri-supported': [ippUri],
   'printer-more-info': `http://localhost:${PORT}/ipp/print`,
-  'printer-device-id': 'IPP-POC-DEVICE-001',
+  // IEEE 1284 format; Windows derives the device's hardware IDs from MFG/MDL
+  'printer-device-id': 'MFG:IPP POC;MDL:IPP POC Printer;CMD:PDF;CLS:PRINTER;DES:IPP POC Printer;',
   'printer-uuid': PRINTER_UUID,
   'uri-authentication-supported': ['none'],
   'uri-security-supported': ['none'],
@@ -42,5 +43,5 @@ module.exports = {
   'document-format-default': 'application/pdf',
   'document-format-preferred': 'application/pdf',
   'document-format-supported': ['application/pdf'],
-  'ipp-versions-supported': ['1.1']
+  'ipp-versions-supported': ['1.1', '2.0']
 };
