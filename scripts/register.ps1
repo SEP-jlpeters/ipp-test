@@ -25,6 +25,14 @@ if (Get-Printer -Name $PrinterName -ErrorAction SilentlyContinue) {
     Remove-Printer -Name $PrinterName -ErrorAction SilentlyContinue
 }
 
+# Orphaned SWD\IPP device nodes survive queue removal and also trigger 'already exists'
+$staleDevices = Get-PnpDevice -Class SoftwareDevice -ErrorAction SilentlyContinue |
+    Where-Object { $_.InstanceId -like 'SWD\IPP\*' -and $_.FriendlyName -eq $PrinterName }
+foreach ($dev in $staleDevices) {
+    Write-Host "  Removing IPP device: $($dev.InstanceId)"
+    pnputil /remove-device "$($dev.InstanceId)" | Out-Null
+}
+
 # Remove any leftover WSD/IPP ports from previous attempts
 # (these cause the 'already exists' error on Add-Printer -IppURL)
 $stalePorts = Get-PrinterPort | Where-Object { $_.Description -eq 'IPP Port' }

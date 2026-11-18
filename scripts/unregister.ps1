@@ -11,6 +11,13 @@ if (Get-Printer -Name $PrinterName -ErrorAction SilentlyContinue) {
     Write-Host "Printer '$PrinterName' not found — nothing to remove."
 }
 
+$ippDevices = Get-PnpDevice -Class SoftwareDevice -ErrorAction SilentlyContinue |
+    Where-Object { $_.InstanceId -like 'SWD\IPP\*' -and $_.FriendlyName -eq $PrinterName }
+foreach ($dev in $ippDevices) {
+    pnputil /remove-device "$($dev.InstanceId)" | Out-Null
+    Write-Host "Removed IPP device: $($dev.InstanceId)"
+}
+
 # Restart spooler before removing ports so they are no longer held open
 Restart-Service Spooler -Force
 
