@@ -1,12 +1,26 @@
 'use strict';
 
 const { randomUUID } = require('node:crypto');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const PORT = process.env.PORT || 8631;
 const ippUri = `ipp://localhost:${PORT}/ipp/print`;
 
-// fresh UUID each run so Windows treats this as a new device
-const PRINTER_UUID = `urn:uuid:${randomUUID()}`;
+// must stay stable across runs: the installed Windows queue is bound to this UUID
+const UUID_FILE = path.join(__dirname, '..', 'printer-uuid.txt');
+
+function loadOrCreateUuid() {
+  if (fs.existsSync(UUID_FILE)) {
+    const saved = fs.readFileSync(UUID_FILE, 'utf8').trim();
+    if (saved) return saved;
+  }
+  const uuid = `urn:uuid:${randomUUID()}`;
+  fs.writeFileSync(UUID_FILE, uuid + '\n');
+  return uuid;
+}
+
+const PRINTER_UUID = loadOrCreateUuid();
 
 module.exports = {
   'printer-name': 'IPP POC Printer',
